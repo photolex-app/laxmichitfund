@@ -6,9 +6,9 @@
 <title>Laxmi Chit Fund // AI Trading Command Center</title>
 <style>
 :root{
-  --bg:#05070c; --panel:rgba(10,15,28,0.82); --border:rgba(0,240,255,0.22);
+  --bg:#05070c; --panel:rgba(10,15,28,0.88); --border:rgba(0,240,255,0.22);
   --cyan:#00f0ff; --blue:#3b82f6; --purple:#a855f7; --green:#10b981;
-  --amber:#f59e0b; --red:#ff3355; --text:#e2e8f0; --muted:#7c8ea6;
+  --amber:#f59e0b; --red:#ff3355; --text:#e2e8f0; --muted:#94a3b8;
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 body{
@@ -16,187 +16,175 @@ body{
   color:var(--text); font-family:'Segoe UI',Consolas,system-ui,sans-serif;
   min-height:100vh; overflow-x:hidden; font-variant-numeric:tabular-nums;
 }
-body::after{
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:999;
-  background:repeating-linear-gradient(0deg,rgba(0,240,255,0.02) 0px,rgba(0,240,255,0.02) 1px,transparent 1px,transparent 3px);
-}
 .topbar{
-  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
-  padding:10px 18px; background:rgba(6,10,20,0.92);
-  border-bottom:1px solid var(--border); box-shadow:0 0 24px rgba(0,240,255,0.12);
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  padding:8px 16px; background:rgba(6,10,20,0.95);
+  border-bottom:1px solid var(--border); box-shadow:0 0 20px rgba(0,240,255,0.1);
 }
-.brand{display:flex;align-items:center;gap:12px;}
-.logo{
-  font-size:1.15rem; font-weight:900; letter-spacing:2px; color:var(--cyan);
-  text-shadow:0 0 12px rgba(0,240,255,0.75);
-}
-.sub-logo{font-size:0.72rem;color:var(--purple);letter-spacing:1.8px;font-weight:700;}
-.pills{display:flex;gap:6px;flex-wrap:wrap;}
+.logo{font-size:1.05rem;font-weight:900;letter-spacing:1.8px;color:var(--cyan);}
+.sub-logo{font-size:0.65rem;color:var(--purple);letter-spacing:1.6px;font-weight:700;}
+.pills,.counters{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
 .pill{
-  font-size:0.68rem; font-weight:700; letter-spacing:1px; padding:4px 9px;
-  border:1px solid rgba(0,240,255,0.28); border-radius:4px;
-  background:rgba(0,240,255,0.06); color:#bae6fd;
+  font-size:0.66rem;font-weight:700;letter-spacing:0.8px;padding:3px 8px;
+  border:1px solid rgba(0,240,255,0.28);border-radius:4px;
+  background:rgba(0,240,255,0.06);color:#bae6fd;text-decoration:none;
 }
-.pill.on{border-color:var(--cyan);color:var(--cyan);box-shadow:0 0 10px rgba(0,240,255,0.25);}
-.counters{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
-.cbox{
-  padding:4px 9px; border-radius:4px; font-size:0.7rem; font-weight:800; letter-spacing:0.6px;
-  border:1px solid; background:rgba(0,0,0,0.45);
-}
+.pill.on{border-color:var(--cyan);color:var(--cyan);}
+.cbox{padding:3px 8px;border-radius:4px;font-size:0.67rem;font-weight:800;border:1px solid;background:rgba(0,0,0,0.45);}
 .c-cyan{border-color:var(--cyan);color:var(--cyan);}
-.c-green{border-color:var(--green);color:#6ee7b7;box-shadow:0 0 10px rgba(16,185,129,0.22);}
-.c-red{border-color:var(--red);color:#fda4af;box-shadow:0 0 10px rgba(255,51,85,0.25);}
+.c-green{border-color:var(--green);color:#6ee7b7;}
+.c-red{border-color:var(--red);color:#fda4af;}
 .c-amb{border-color:var(--amber);color:#fcd34d;}
-.clock{font-family:Consolas,monospace;font-size:0.75rem;color:var(--cyan);letter-spacing:0.8px;}
-.grid{
-  display:grid; gap:10px; padding:10px 14px;
-  grid-template-columns:1.05fr 1.55fr 1.05fr;
-  grid-template-rows:auto auto auto;
-}
+.clock{font-family:Consolas,monospace;font-size:0.7rem;color:var(--cyan);}
+.grid{display:grid;gap:10px;padding:10px 14px;grid-template-columns:1.05fr 1.55fr 1.15fr;}
 .panel{
-  background:var(--panel); backdrop-filter:blur(10px);
-  border:1px solid var(--border); border-radius:8px; padding:10px 12px;
-  box-shadow:inset 0 0 18px rgba(0,240,255,0.04),0 0 16px rgba(0,0,0,0.5);
-  transition:border-color .2s,box-shadow .2s; position:relative; overflow:hidden;
+  background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:10px 12px;
+  box-shadow:inset 0 0 16px rgba(0,240,255,0.03),0 0 14px rgba(0,0,0,0.45);
+  overflow:hidden;
 }
-.panel:hover{border-color:rgba(0,240,255,0.52);box-shadow:0 0 22px rgba(0,240,255,0.14);}
 .ptitle{
-  display:flex; justify-content:space-between; align-items:center;
-  font-size:0.74rem; font-weight:800; letter-spacing:1.4px; color:var(--cyan);
-  border-bottom:1px solid rgba(0,240,255,0.15); padding-bottom:6px; margin-bottom:8px;
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  font-size:0.72rem;font-weight:800;letter-spacing:1.2px;color:var(--cyan);
+  border-bottom:1px solid rgba(0,240,255,0.14);padding-bottom:5px;margin-bottom:8px;
 }
-.ptitle span.meta{font-size:0.66rem;color:var(--muted);font-weight:600;letter-spacing:0.5px;}
-.scanner-wrap{
-  grid-column:2/3; grid-row:2/3; display:grid; grid-template-columns:210px 1fr; gap:10px;
-  min-height:330px; border-color:rgba(0,240,255,0.38);
-}
-.verdict-wrap{grid-column:3/4; grid-row:2/3; max-height:360px; overflow-y:auto;}
-.trace-wrap{grid-column:1/2; grid-row:2/3; max-height:360px; overflow-y:auto;}
-.bottom-row{grid-column:1/4; display:grid; grid-template-columns:1fr 1.2fr 1fr; gap:10px;}
-.diff-row{margin-bottom:7px;}
-.diff-head{display:flex;justify-content:space-between;font-size:0.73rem;margin-bottom:3px;}
-.bar-bg{height:6px;background:rgba(255,255,255,0.06);border-radius:3px;overflow:hidden;}
-.bar-fill{height:100%;border-radius:3px;transition:width .5s;}
-.node-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-.node-card{
-  border:1px solid rgba(168,85,247,0.35); background:rgba(168,85,247,0.06);
-  border-radius:6px; padding:7px 9px; font-size:0.71rem;
-}
-.node-card .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);margin-right:5px;}
-.trace-line{font-family:Consolas,monospace;font-size:0.7rem;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,0.06);line-height:1.35;}
-.t-crit{color:#fb7185;} .t-high{color:#fbbf24;} .t-info{color:#67e8f9;}
-.gate-box{
-  border:1px solid rgba(0,240,255,0.16); background:rgba(0,10,24,0.65);
-  border-radius:6px; padding:6px 8px; margin-bottom:6px;
-}
-.gate-top{display:flex;justify-content:space-between;font-size:0.68rem;font-weight:700;color:#cbd5e1;}
-.gate-val{color:var(--cyan);font-weight:800;}
-.verdict-card{
-  border:1px solid rgba(255,255,255,0.08); background:rgba(6,12,24,0.75);
-  border-radius:6px; padding:7px 9px; margin-bottom:7px;
-}
-.v-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:0.74rem;font-weight:700;}
-.tag{font-size:0.64rem;padding:2px 7px;border-radius:4px;font-weight:800;letter-spacing:0.6px;}
-.tag-exec{background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid var(--green);box-shadow:0 0 8px rgba(16,185,129,0.3);}
+.ptitle .meta{font-size:0.63rem;color:var(--muted);font-weight:600;letter-spacing:0.3px;}
+.scanner-wrap{display:grid;grid-template-columns:215px 1fr;gap:10px;min-height:310px;}
+.scroll-box{max-height:345px;overflow-y:auto;}
+.bottom-row{grid-column:1/4;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:10px;}
+.diff-row{margin-bottom:6px;}
+.diff-head{display:flex;justify-content:space-between;gap:6px;font-size:0.7rem;margin-bottom:2px;}
+.bar-bg{height:5px;background:rgba(255,255,255,0.07);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;}
+.node-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.node-card{border:1px solid rgba(168,85,247,0.32);background:rgba(168,85,247,0.05);border-radius:6px;padding:6px 8px;font-size:0.68rem;}
+.node-card.bad{border-color:rgba(245,158,11,0.55);background:rgba(245,158,11,0.08);}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;}
+.dot.ok{background:var(--green);box-shadow:0 0 6px var(--green);}
+.dot.bad{background:var(--amber);box-shadow:0 0 6px var(--amber);}
+.trace-line{font-family:Consolas,monospace;font-size:0.67rem;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,0.06);line-height:1.32;}
+.t-crit{color:#fb7185;}.t-high{color:#fbbf24;}.t-info{color:#67e8f9;}
+.gate-box{border:1px solid rgba(0,240,255,0.16);background:rgba(0,10,24,0.65);border-radius:6px;padding:5px 7px;margin-bottom:5px;}
+.gate-top{display:flex;justify-content:space-between;font-size:0.65rem;font-weight:700;color:#cbd5e1;}
+.verdict-card{border:1px solid rgba(255,255,255,0.08);background:rgba(6,12,24,0.78);border-radius:6px;padding:6px 8px;margin-bottom:6px;}
+.v-top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:0.7rem;font-weight:700;}
+.v-levels{font-size:0.64rem;color:#cbd5e1;margin-top:3px;font-family:Consolas,monospace;}
+.v-reason{font-size:0.64rem;color:var(--muted);margin-top:2px;line-height:1.3;}
+.tag{font-size:0.61rem;padding:1px 6px;border-radius:4px;font-weight:800;white-space:nowrap;}
+.tag-exec{background:rgba(16,185,129,0.18);color:#6ee7b7;border:1px solid var(--green);}
 .tag-hold{background:rgba(255,51,85,0.16);color:#fda4af;border:1px solid var(--red);}
-.v-reason{font-size:0.68rem;color:var(--muted);margin-top:4px;line-height:1.3;}
-.btn-copy{
-  background:rgba(0,240,255,0.12); color:var(--cyan); border:1px solid var(--cyan);
-  border-radius:4px; padding:3px 8px; font-size:0.67rem; font-weight:700; cursor:pointer;
-}
-.btn-copy:hover{background:rgba(0,240,255,0.24);}
+.tag-warn{background:rgba(245,158,11,0.16);color:#fcd34d;border:1px solid var(--amber);}
+.mini-tbl{width:100%;border-collapse:collapse;font-size:0.65rem;}
+.mini-tbl th{text-align:left;color:var(--muted);font-weight:700;border-bottom:1px solid rgba(255,255,255,0.08);padding:3px 4px;}
+.mini-tbl td{padding:3px 4px;border-bottom:1px dashed rgba(255,255,255,0.05);vertical-align:top;}
+.btn-copy{background:rgba(0,240,255,0.12);color:var(--cyan);border:1px solid var(--cyan);border-radius:4px;padding:2px 7px;font-size:0.64rem;font-weight:700;cursor:pointer;}
+.kpi-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:7px;}
+.kcell{border:1px solid rgba(255,255,255,0.07);border-radius:5px;padding:4px 6px;background:rgba(0,0,0,0.3);}
+.kcell .kl{font-size:0.6rem;color:var(--muted);}
+.kcell .kv{font-size:0.74rem;font-weight:800;color:#e2e8f0;}
 canvas{display:block;width:100%;}
+.banner-evt{font-size:0.65rem;color:#fcd34d;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.35);border-radius:5px;padding:4px 7px;margin-bottom:6px;}
 @media(max-width:1180px){.grid,.bottom-row,.scanner-wrap{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
 <div class="topbar">
-  <div class="brand">
-    <div>
-      <div class="logo">Laxmi Chit Fund</div>
-      <div class="sub-logo">AI TRADING COMMAND CENTER</div>
-    </div>
+  <div>
+    <div class="logo">Laxmi Chit Fund</div>
+    <div class="sub-logo">AI TRADING COMMAND CENTER // LIVE SYNC</div>
   </div>
   <div class="pills">
-    <a href="index.html" class="pill on" style="text-decoration:none;">📊 CLASSIC VIEW</a>
-    <span class="pill on">F&amp;O</span>
-    <span class="pill on">MCX</span>
-    <span class="pill on">EQUITY</span>
-    <span class="pill">CONFLUENCE</span>
-    <span class="pill">LABS</span>
-    <span class="pill on">AUTOPILOT</span>
+    <a href="index.html" class="pill on">📊 CLASSIC VIEW</a>
+    <span class="pill on">LIVE GO/NO-GO</span>
+    <span class="pill on">F&amp;O + BREADTH</span>
+    <span class="pill on">MCX + GEX/COT</span>
+    <span class="pill on">LAB MATRIX</span>
+    <span class="pill on">LEARNING BOARD</span>
   </div>
   <div class="counters" id="top-counters"></div>
-  <div class="clock" id="live-clock">--:--:-- UTC</div>
+  <div class="clock" id="live-clock">--:--:-- IST</div>
 </div>
 
 <div class="grid">
+  <!-- Row 1 -->
   <div class="panel">
-    <div class="ptitle"><span>LIVE SIGNALS // DIFF</span><span class="meta" id="diff-meta">-</span></div>
+    <div class="ptitle"><span>UNIFIED TICKET CONFIDENCE</span><span class="meta" id="diff-meta">-</span></div>
     <div id="live-diff"></div>
   </div>
 
   <div class="panel">
     <div class="ptitle"><span>NIFTY TREND SIMULATOR</span><span class="meta" id="sim-meta">-</span></div>
-    <canvas id="trend-canvas" height="165"></canvas>
+    <canvas id="trend-canvas" height="158"></canvas>
   </div>
 
   <div class="panel">
-    <div class="ptitle"><span>AUTOPILOT &amp; BROKER ACCESS</span><span class="meta">5 NODES ONLINE</span></div>
+    <div class="ptitle"><span>NODE &amp; DATA HEALTH</span><span class="meta" id="node-meta">-</span></div>
     <div class="node-grid" id="node-grid"></div>
   </div>
 
-  <div class="panel trace-wrap">
-    <div class="ptitle"><span>REVIEW TRACE // LIVE ALERTS</span><span class="meta" id="trace-meta">-</span></div>
+  <!-- Row 2 -->
+  <div class="panel scroll-box">
+    <div class="ptitle"><span>LIVE ALERTS // TRACE</span><span class="meta" id="trace-meta">-</span></div>
     <div id="trace-log"></div>
   </div>
 
   <div class="panel scanner-wrap">
     <div>
-      <div class="ptitle"><span>SIX GATES</span><span class="meta">LIVE</span></div>
+      <div class="ptitle"><span>SIX REAL GATES</span><span class="meta">DATA-BACKED</span></div>
       <div id="six-gates"></div>
     </div>
-    <div style="position:relative;display:flex;flex-direction:column;">
-      <div class="ptitle"><span>THE SCANNER // NEURAL ENGINE</span><span class="meta">CONFIDENCE CORE</span></div>
-      <canvas id="scanner-canvas" height="275"></canvas>
+    <div style="display:flex;flex-direction:column;">
+      <div class="ptitle"><span>NEURAL CORE // SIGNAL DENSITY</span><span class="meta" id="core-meta">-</span></div>
+      <canvas id="scanner-canvas" height="250"></canvas>
     </div>
   </div>
 
-  <div class="panel verdict-wrap">
+  <div class="panel scroll-box">
     <div class="ptitle">
-      <span>VERDICT REGISTERS</span>
+      <span>LIVE GO/NO-GO &amp; VERDICTS</span>
       <button class="btn-copy" onclick="copyTicket()">COPY TICKET</button>
     </div>
+    <div class="banner-evt" id="event-banner"></div>
+    <div id="gn-list"></div>
     <div id="verdict-list"></div>
   </div>
 
+  <!-- Row 3 -->
   <div class="bottom-row">
     <div class="panel">
-      <div class="ptitle"><span>4-PILLAR CONFLUENCE RADAR</span><span class="meta" id="radar-meta">-</span></div>
-      <canvas id="radar-canvas" height="190"></canvas>
+      <div class="ptitle"><span>BREADTH, FLOW &amp; CONFLUENCE</span><span class="meta" id="breadth-meta">-</span></div>
+      <div class="kpi-strip" id="breadth-strip"></div>
+      <canvas id="radar-canvas" height="160"></canvas>
     </div>
+
     <div class="panel">
-      <div class="ptitle"><span>LAB TRADES &amp; P&amp;L</span><span class="meta" id="lab-meta">-</span></div>
-      <div id="lab-bars"></div>
+      <div class="ptitle"><span>MCX PULSE, GEX, COT &amp; PAPER</span><span class="meta" id="mcx-meta">-</span></div>
+      <div id="mcx-table"></div>
+      <div id="mcx-paper-box" style="margin-top:7px;"></div>
     </div>
+
     <div class="panel">
-      <div class="ptitle"><span>COVERAGE &amp; WIN IMPACT</span><span class="meta">MODEL HEALTH</span></div>
-      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px;">
-        <div id="big-pct" style="font-size:2rem;font-weight:900;color:var(--cyan);text-shadow:0 0 14px rgba(0,240,255,0.5);">--%</div>
-        <div id="big-sub" style="font-size:0.72rem;color:var(--muted);">-</div>
-      </div>
-      <canvas id="impact-canvas" height="120"></canvas>
+      <div class="ptitle"><span>LEARNING, LAB MATRIX &amp; SCORECARD</span><span class="meta" id="learn-meta">-</span></div>
+      <div id="learn-box"></div>
+      <div id="matrix-box" style="margin-top:6px;"></div>
+      <div id="scorecard-box" style="margin-top:6px;"></div>
     </div>
   </div>
 </div>
 
 <script>
-const D = {"generated_ist": "2026-12-15 22:59:36 IST", "kpis": {"nifty": "25,900.60", "nifty_pct": "-0.12%", "banknifty": "64,220.35", "banknifty_pct": "-0.27%", "vix": "14.97 (0.8%)", "cash": "\u20b9242,675.00", "fno_realised": "\u20b9-2,369.25", "job_health": "ALL ON SCHEDULE", "board_summary": "ATTENTION 1, FAILING 1, PASSING 2, TOO EARLY 9", "plan_updated": "2026-12-15 22:48", "jobs_updated": "2026-12-15 22:54"}, "counts": {"execute": 0, "hold": 10, "alerts": 10, "critical": 0, "jobs_ok": 51, "jobs_total": 51, "labs_total": 43, "labs_green": 21}, "ticket_raw": "=== INDEX F&O ===\n* BUY  NIFTY 25950 CE / SELL NIFTY 26150 CE | Entry ~Rs 81.4 pts per lot | SL Nifty 25,845 | Tgt Nifty 26,100 | Conf: 27%\n* Trigger: HOLD \u2014 Wait for 09:30\u201315:15 IST; Market in CHOP \u2014 stay flat\n* BUY PE BANKNIFTY 64100 PE (1L) | Entry Spot 64,046 | SL Spot 64,334 | Tgt Spot 63,469 | Conf: 35%\n* Trigger: HOLD \u2014 Wait for 09:30 IST; Market in CHOP \u2014 stay flat; Conf 72% < 75%\n\n=== MCX ===\n* BUY PE CRUDEOIL15JAN277000PE (1L (100)) | Entry \u20b9343.2 | SL \u20b9223.1 | Tgt \u20b9617.8 | Conf: 70%\n* Trigger: HOLD \u2014 No 1H Breakout (1h +0.03%) & no Swing/Regime setup; Confidence 70% <= 75% gate; HistWin 41% < 50% (n=22); Stretched 20d z-score (-2.23, MR snapback risk)\n* BUY PE NATURALGAS23DEC26350PE (1L (1250)) | Entry \u20b914.4 | SL \u20b99.4 | Tgt \u20b925.9 | Conf: 70%\n* Trigger: HOLD \u2014 No 1H Breakout (1h -0.26%) & no Swing/Regime setup; Confidence 70% <= 75% gate\n\n=== EQUITY ===\n* BUY HNDFDS (199 sh) | Entry \u20b9562.30\u2013\u20b9563.40 | SL \u20b9542.10 | Tgt \u20b9658.20 | Conf: 74%\n* Trigger: HOLD \u2014 NSE closed (wait for 09:15-15:30 IST)\n* BUY HDFCNIFIT (3142 sh) | Entry \u20b935.60\u2013\u20b935.70 | SL \u20b934.40 | Tgt \u20b941.60 | Conf: 64%\n* Trigger: HOLD \u2014 NSE closed (wait for 09:15-15:30 IST); Conf 64% < 70% gate\n* BUY EICHERMOT (13 sh) | Entry \u20b98,254.40\u2013\u20b98,270.95 | SL \u20b97,890.50 | Tgt \u20b99,020.10 | Conf: 71%\n* Trigger: HOLD \u2014 NSE closed (wait for 09:15-15:30 IST)\n* BUY TCS (37 sh) | Entry \u20b92,627.40\u2013\u20b92,635.30 | SL \u20b92,486.00 | Tgt \u20b93,008.60 | Conf: 75%\n* Trigger: HOLD \u2014 NSE closed (wait for 09:15-15:30 IST)\n* BUY TECHM (94 sh) | Entry \u20b9943.90\u2013\u20b9945.79 | SL \u20b9886.50 | Tgt \u20b91,094.00 | Conf: 71%\n* Trigger: HOLD \u2014 NSE closed (wait for 09:15-15:30 IST)\n* BUY INDGN (137 sh) | Entry \u20b9701.50\u2013\u20b9703.70 | SL \u20b9663.05 | Tgt \u20b9738.42 | Conf: 72%\n* Trigger: HOLD \u2014 NSE closed (wait for 09:15-15:30 IST); R:R 0.85 < 1.50; RiskGate: R:R 0.85 < 1.50", "verdicts": [{"section": "NIFTY F&O", "name": "BUY  NIFTY 25950 CE / SELL NIFTY..", "detail": "BUY  NIFTY 25950 CE / SELL NIFTY 26150 CE | Entry ~Rs 81.4 pts per lot | SL Nifty 25,845 | Tgt Nifty 26,100 | Conf: 27%", "score": 27, "verdict": "HOLD", "reason": "Wait for 09:30\u201315:15 IST; Market in CHOP \u2014 stay flat"}, {"section": "NIFTY F&O", "name": "BUY PE BANKNIFTY 64100 PE (1L)", "detail": "BUY PE BANKNIFTY 64100 PE (1L) | Entry Spot 64,046 | SL Spot 64,334 | Tgt Spot 63,469 | Conf: 35%", "score": 35, "verdict": "HOLD", "reason": "Wait for 09:30 IST; Market in CHOP \u2014 stay flat; Conf 72% < 75%"}, {"section": "NIFTY F&O", "name": "BUY PE CRUDEOIL15JAN277000PE (1L..", "detail": "BUY PE CRUDEOIL15JAN277000PE (1L (100)) | Entry \u20b9343.2 | SL \u20b9223.1 | Tgt \u20b9617.8 | Conf: 70%", "score": 70, "verdict": "HOLD", "reason": "No 1H Breakout (1h +0.03%) & no Swing/Regime setup; Confidence 70% <= 75% gate; HistWin 41% < 50% (n=22); Stretched 20d z-score (-2.23, MR snapback risk)"}, {"section": "NIFTY F&O", "name": "BUY PE NATURALGAS23DEC26350PE (1..", "detail": "BUY PE NATURALGAS23DEC26350PE (1L (1250)) | Entry \u20b914.4 | SL \u20b99.4 | Tgt \u20b925.9 | Conf: 70%", "score": 70, "verdict": "HOLD", "reason": "No 1H Breakout (1h -0.26%) & no Swing/Regime setup; Confidence 70% <= 75% gate"}, {"section": "NIFTY F&O", "name": "BUY HNDFDS (199 sh)", "detail": "BUY HNDFDS (199 sh) | Entry \u20b9562.30\u2013\u20b9563.40 | SL \u20b9542.10 | Tgt \u20b9658.20 | Conf: 74%", "score": 74, "verdict": "HOLD", "reason": "NSE closed (wait for 09:15-15:30 IST)"}, {"section": "NIFTY F&O", "name": "BUY HDFCNIFIT (3142 sh)", "detail": "BUY HDFCNIFIT (3142 sh) | Entry \u20b935.60\u2013\u20b935.70 | SL \u20b934.40 | Tgt \u20b941.60 | Conf: 64%", "score": 64, "verdict": "HOLD", "reason": "NSE closed (wait for 09:15-15:30 IST); Conf 64% < 70% gate"}, {"section": "NIFTY F&O", "name": "BUY EICHERMOT (13 sh)", "detail": "BUY EICHERMOT (13 sh) | Entry \u20b98,254.40\u2013\u20b98,270.95 | SL \u20b97,890.50 | Tgt \u20b99,020.10 | Conf: 71%", "score": 71, "verdict": "HOLD", "reason": "NSE closed (wait for 09:15-15:30 IST)"}, {"section": "NIFTY F&O", "name": "BUY TCS (37 sh)", "detail": "BUY TCS (37 sh) | Entry \u20b92,627.40\u2013\u20b92,635.30 | SL \u20b92,486.00 | Tgt \u20b93,008.60 | Conf: 75%", "score": 75, "verdict": "HOLD", "reason": "NSE closed (wait for 09:15-15:30 IST)"}, {"section": "NIFTY F&O", "name": "BUY TECHM (94 sh)", "detail": "BUY TECHM (94 sh) | Entry \u20b9943.90\u2013\u20b9945.79 | SL \u20b9886.50 | Tgt \u20b91,094.00 | Conf: 71%", "score": 71, "verdict": "HOLD", "reason": "NSE closed (wait for 09:15-15:30 IST)"}, {"section": "NIFTY F&O", "name": "BUY INDGN (137 sh)", "detail": "BUY INDGN (137 sh) | Entry \u20b9701.50\u2013\u20b9703.70 | SL \u20b9663.05 | Tgt \u20b9738.42 | Conf: 72%", "score": 72, "verdict": "HOLD", "reason": "NSE closed (wait for 09:15-15:30 IST); R:R 0.85 < 1.50; RiskGate: R:R 0.85 < 1.50"}], "alerts": [{"Priority": "\ud83d\udd35 INFO", "Time": "20:35", "Symbol": "Autopilot", "Plain-English Summary": "health (jobs, restarts, gaps): ATTENTION -> PASSING. all jobs on schedule; failed jobs 0; gaps recorded this month 0", "Raw Detail": "health (jobs, restarts, gaps): ATTENTION -> PASSING. all jobs on schedule; failed jobs 0; "}, {"Priority": "\ud83d\udd35 INFO", "Time": "15:10", "Symbol": "NIFTY", "Plain-English Summary": "15:13-STYLE BEAR (100%): BN lead=True | 4x defense @ 25900.0 | 22DEC2026 25950 PE | Inv 25920.0 Tgt 25850.0 (R:R 1.82)", "Raw Detail": "15:13-STYLE BEAR (100%): BN lead=True | 4x defense @ 25900.0 | 22DEC2026 25950 PE | Inv 25"}, {"Priority": "\ud83d\udd35 INFO", "Time": "15:02", "Symbol": "NIFTY", "Plain-English Summary": "15:13-STYLE BEAR (80%): BN lead=True | 10x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 25970.0 Tgt 25900.0 (R:R 0.75)", "Raw Detail": "15:13-STYLE BEAR (80%): BN lead=True | 10x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 25"}, {"Priority": "\ud83d\udd35 INFO", "Time": "14:50", "Symbol": "NIFTY", "Plain-English Summary": "15:13-STYLE BEAR (80%): BN lead=True | 16x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 25970.0 Tgt 25900.0 (R:R 0.94)", "Raw Detail": "15:13-STYLE BEAR (80%): BN lead=True | 16x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 25"}, {"Priority": "\ud83d\udd35 INFO", "Time": "14:41", "Symbol": "NIFTY", "Plain-English Summary": "15:13-STYLE BEAR (90%): BN lead=True | 17x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 25970.0 Tgt 25900.0 (R:R 1.1)", "Raw Detail": "15:13-STYLE BEAR (90%): BN lead=True | 17x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 25"}, {"Priority": "\ud83d\udd35 INFO", "Time": "14:30", "Symbol": "NIFTY", "Plain-English Summary": "15:13-STYLE BEAR (100%): BN lead=True | 16x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 25970.0 Tgt 25900.0 (R:R 1.85)", "Raw Detail": "15:13-STYLE BEAR (100%): BN lead=True | 16x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 2"}, {"Priority": "\ud83d\udd35 INFO", "Time": "14:20", "Symbol": "NIFTY", "Plain-English Summary": "15:13-STYLE BEAR (100%): BN lead=True | 18x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 25970.0 Tgt 25900.0 (R:R 1.65)", "Raw Detail": "15:13-STYLE BEAR (100%): BN lead=True | 18x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 2"}, {"Priority": "\ud83d\udd35 INFO", "Time": "14:14", "Symbol": "NIFTY", "Plain-English Summary": "15:13-STYLE BEAR (100%): BN lead=True | 20x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 25970.0 Tgt 25900.0 (R:R 1.64)", "Raw Detail": "15:13-STYLE BEAR (100%): BN lead=True | 20x defense @ 25950.0 | 22DEC2026 26000 PE | Inv 2"}, {"Priority": "\ud83d\udd35 INFO", "Time": "13:40", "Symbol": "NIFTY", "Plain-English Summary": "15:13-STYLE BEAR (80%): BN lead=True | 11x defense @ 26000.0 | 22DEC2026 26050 PE | Inv 26020.0 Tgt 25950.0 (R:R 0.69)", "Raw Detail": "15:13-STYLE BEAR (80%): BN lead=True | 11x defense @ 26000.0 | 22DEC2026 26050 PE | Inv 26"}, {"Priority": "\ud83d\udd35 INFO", "Time": "13:32", "Symbol": "NIFTY", "Plain-English Summary": "15:13-STYLE BEAR (100%): BN lead=True | 8x defense @ 26000.0 | 22DEC2026 26050 PE | Inv 26020.0 Tgt 25950.0 (R:R 1.38)", "Raw Detail": "15:13-STYLE BEAR (100%): BN lead=True | 8x defense @ 26000.0 | 22DEC2026 26050 PE | Inv 26"}], "trend_rows": [{"slot": "09:15", "exp": 25874.45, "act": 25955.65}, {"slot": "09:30", "exp": 25955.31, "act": 25904.05}, {"slot": "09:45", "exp": 25904.02, "act": 25852.55}, {"slot": "10:00", "exp": 25852.87, "act": 25827.65}, {"slot": "10:15", "exp": 25828.16, "act": 25865.25}, {"slot": "10:30", "exp": 25865.51, "act": 25861.4}, {"slot": "10:45", "exp": 25861.7, "act": 25859.65}, {"slot": "11:00", "exp": 25859.98, "act": 25856.9}, {"slot": "11:15", "exp": 25857.28, "act": 25908.9}, {"slot": "11:30", "exp": 25908.82, "act": 25890.3}, {"slot": "11:45", "exp": 25890.4, "act": 25878.05}, {"slot": "12:00", "exp": 25878.15, "act": 25887.05}, {"slot": "12:15", "exp": 25887.2, "act": 25938.35}, {"slot": "12:30", "exp": 25937.86, "act": 25933.5}, {"slot": "12:45", "exp": 25933.03, "act": 25939.0}, {"slot": "13:00", "exp": 25938.39, "act": 25969.25}, {"slot": "13:15", "exp": 25968.03, "act": 25975.4}, {"slot": "13:30", "exp": 25973.86, "act": 25962.75}, {"slot": "13:45", "exp": 25961.24, "act": 25958.05}, {"slot": "14:00", "exp": 25956.34, "act": 25943.5}, {"slot": "14:15", "exp": 25941.86, "act": 25941.9}, {"slot": "14:30", "exp": 25939.74, "act": 25936.75}, {"slot": "14:45", "exp": 25933.88, "act": 25918.7}, {"slot": "15:00", "exp": 25916.13, "act": 25912.15}, {"slot": "15:15", "exp": 25908.51, "act": 25935.6}, {"slot": "15:30", "exp": 25914.24, "act": 25900.6}], "trend_meta": {"day": "2026-12-15", "regime": "CHOP", "conf": 40, "eod_expected": 25914.24, "mae_pts": 20.6, "updated_at": "2026-12-15 16:18:40", "cue": "CHOP / STRESS \u2014 HARD CAP <=55% CONF: NO NAKED BUYS (SPREADS / FLAT ONLY)", "rolling_hit": "3/3 (100%)"}, "six_gates": [{"label": "4-PILLAR CONFLUENCE", "pct": 50, "status": "CHOP (STAY FLAT)", "spark": [20, 20, 20, 20, 20, 20, 27, 20, 27, 27]}, {"label": "VIX STRESS GATE", "pct": 67, "status": "VIX 14.97", "spark": [63, 66, 69, 67]}, {"label": "TICKET R:R >= 1.5", "pct": 100, "status": "10 SETUPS", "spark": [27, 35, 70, 70, 74, 64, 71, 75]}, {"label": "SYNC INTEGRITY", "pct": 100, "status": "SYNC OK", "spark": [100, 100, 100, 100]}, {"label": "AUTOPILOT HEALTH", "pct": 100, "status": "51/51 PASS", "spark": [80, 85, 90, 100]}, {"label": "LAB WIN RATIO", "pct": 49, "status": "21/43 GREEN", "spark": [35, 42, 48, 49]}], "confluence": {"is_today": true, "verdict": "CHOP (STAY FLAT)", "bull_pct": 27, "bull_qualified": false, "bear_pct": 50, "bear_qualified": false, "s1513_qualified": true}, "labs": [{"Lab Type": "F&O", "Symbol": "POWERINDIA", "Strategy / Side": "IRON_CONDOR_QUIET_HI", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs19,256", "Now / Risk": "Rs18,244", "Profit (Rs)": "+Rs3,070", "Loss (Rs)": "-", "R / %": "+0.17R", "Status": "\ud83d\udfe2"}, {"Lab Type": "F&O", "Symbol": "EICHERMOT", "Strategy / Side": "IRON_CONDOR_QUIET_HI", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs10,915", "Now / Risk": "Rs29,085", "Profit (Rs)": "-", "Loss (Rs)": "-Rs1,600", "R / %": "-0.06R", "Status": "\ud83d\udd34"}, {"Lab Type": "F&O", "Symbol": "APOLLOHOSP", "Strategy / Side": "IRON_CONDOR_QUIET_HI", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs15,444", "Now / Risk": "Rs47,056", "Profit (Rs)": "-", "Loss (Rs)": "-Rs6,569", "R / %": "-0.14R", "Status": "\ud83d\udd34"}, {"Lab Type": "F&O", "Symbol": "BAJFINANCE", "Strategy / Side": "IRON_CONDOR_QUIET_HI", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs13,312", "Now / Risk": "Rs31,688", "Profit (Rs)": "+Rs1,988", "Loss (Rs)": "-", "R / %": "+0.06R", "Status": "\ud83d\udfe2"}, {"Lab Type": "F&O", "Symbol": "INDHOTEL", "Strategy / Side": "REGIME_FUT_TREND_4AT", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs-906,400", "Now / Risk": "Rs72,468", "Profit (Rs)": "+Rs8,100", "Loss (Rs)": "-", "R / %": "+0.11R", "Status": "\ud83d\udfe2"}, {"Lab Type": "F&O", "Symbol": "ICICIBANK", "Strategy / Side": "IRON_CONDOR_QUIET_HI", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs6,930", "Now / Risk": "Rs56,070", "Profit (Rs)": "+Rs2,660", "Loss (Rs)": "-", "R / %": "+0.05R", "Status": "\ud83d\udfe2"}, {"Lab Type": "F&O", "Symbol": "LODHA", "Strategy / Side": "REGIME_CRED_BULLPUT_", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs9,000", "Now / Risk": "Rs28,500", "Profit (Rs)": "+Rs4,594", "Loss (Rs)": "-", "R / %": "+0.16R", "Status": "\ud83d\udfe2"}, {"Lab Type": "F&O", "Symbol": "JSWSTEEL", "Strategy / Side": "REGIME_CRED_BULLPUT_", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs7,189", "Now / Risk": "Rs40,061", "Profit (Rs)": "-", "Loss (Rs)": "-Rs9,281", "R / %": "-0.23R", "Status": "\ud83d\udd34"}, {"Lab Type": "F&O", "Symbol": "HAL", "Strategy / Side": "IRON_CONDOR_QUIET_HI", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs9,862", "Now / Risk": "Rs35,138", "Profit (Rs)": "+Rs3,368", "Loss (Rs)": "-", "R / %": "+0.10R", "Status": "\ud83d\udfe2"}, {"Lab Type": "F&O", "Symbol": "PNBHOUSING", "Strategy / Side": "REGIME_CRED_BULLPUT_", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs5,460", "Now / Risk": "Rs20,540", "Profit (Rs)": "-", "Loss (Rs)": "-Rs618", "R / %": "-0.03R", "Status": "\ud83d\udd34"}, {"Lab Type": "F&O", "Symbol": "DRREDDY", "Strategy / Side": "REGIME_FUT_TREND_4AT", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs-910,562", "Now / Risk": "Rs72,340", "Profit (Rs)": "-", "Loss (Rs)": "-Rs43,688", "R / %": "-0.60R", "Status": "\ud83d\udd34"}, {"Lab Type": "F&O", "Symbol": "MCX", "Strategy / Side": "IRON_CONDOR_QUIET_HI", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs13,612", "Now / Risk": "Rs31,388", "Profit (Rs)": "-", "Loss (Rs)": "-Rs4,196", "R / %": "-0.13R", "Status": "\ud83d\udd34"}, {"Lab Type": "F&O", "Symbol": "AXISBANK", "Strategy / Side": "REGIME_CRED_BULLPUT_", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs4,188", "Now / Risk": "Rs39,562", "Profit (Rs)": "+Rs812", "Loss (Rs)": "-", "R / %": "+0.02R", "Status": "\ud83d\udfe2"}, {"Lab Type": "F&O", "Symbol": "KOTAKBANK", "Strategy / Side": "REGIME_FUT_TREND_4AT", "State": "OPEN (29DEC2026 14d)", "Entry / Cred": "Rs-1,044,200", "Now / Risk": "Rs83,280", "Profit (Rs)": "-", "Loss (Rs)": "-Rs10,000", "R / %": "-0.12R", "Status": "\ud83d\udd34"}], "nodes": [{"name": "ANGEL ONE API", "role": "LIVE QUOTES / GTT", "ok": true}, {"name": "NSE F&O CHAIN", "role": "VIX 14.97", "ok": true}, {"name": "MCX OPTIONS", "role": "CRUDE / NG / GOLD", "ok": true}, {"name": "LOCAL OLLAMA", "role": "QWEN 3B / 7B", "ok": true}, {"name": "SQLITE WAL", "role": "800.0 KB", "ok": true}]};
+const D = {"generated_ist": "2026-12-26 14:11:13 IST", "kpis": {"nifty": "25,280.40", "nifty_pct": "-0.96%", "banknifty": "62,914.75", "banknifty_pct": "-0.12%", "vix": "12.66 (-3.1%)", "cash": "\u20b9190,737.00", "fno_realised": "\u20b9+0.00", "job_health": "ALL ON SCHEDULE", "board_summary": "ATTENTION 3, FAILING 1, ON TRACK 1, PASSING 1, TOO EARLY 7", "plan_updated": "2026-12-26 13:55", "jobs_updated": "2026-12-26 14:06"}, "counts": {"execute": 0, "hold": 3, "go": 0, "nogo": 0, "alerts": 35, "critical": 1, "jobs_ok": 68, "jobs_warn": 0, "jobs_fail": 0, "jobs_total": 68, "labs_total": 33, "labs_green": 13}, "ticket_raw": "=== INDEX F&O ===\n* Nifty F&O | Entry - | SL - | Tgt - | Conf: 70%\n* Trigger: HOLD \u2014 Wait for 09:30 IST live refresh\n\n=== EQUITY ===\n* BUY PSUBANK (1103 sh) | Entry \u20b990.90\u2013\u20b991.10 | SL \u20b987.60 | Tgt \u20b998.60 | Conf: 64%\n* Trigger: HOLD \u2014 NSE closed (wait for 09:15-15:30 IST); Conf 64% < 70% gate\n* BUY PETRONET (295 sh) | Entry \u20b9339.60\u2013\u20b9340.60 | SL \u20b9326.00 | Tgt \u20b9374.90 | Conf: 68%\n* Trigger: HOLD \u2014 NSE closed (wait for 09:15-15:30 IST); Conf 68% < 70% gate", "verdicts": [{"section": "INDEX F&O", "name": "Nifty F&O", "entry": "-", "stop": "-", "target": "-", "score": 70, "verdict": "HOLD", "reason": "Wait for 09:30 IST live refresh"}, {"section": "EQUITY", "name": "BUY PSUBANK (1103 sh)", "entry": "\u20b990.90\u2013\u20b991.10", "stop": "\u20b987.60", "target": "\u20b998.60", "score": 64, "verdict": "HOLD", "reason": "NSE closed (wait for 09:15-15:30 IST); Conf 64% < 70% gate"}, {"section": "EQUITY", "name": "BUY PETRONET (295 sh)", "entry": "\u20b9339.60\u2013\u20b9340.60", "stop": "\u20b9326.00", "target": "\u20b9374.90", "score": 68, "verdict": "HOLD", "reason": "NSE closed (wait for 09:15-15:30 IST); Conf 68% < 70% gate"}], "live_go_nogo": {"updated_at": "2026-12-25 21:01:50 IST", "stale_tag": "PRIOR SESSION EOD", "next_event": "API Weekly Crude Stock @ Wed 30 Dec 03:00 IST [HIGH]", "results": []}, "alerts": [{"Priority": "\ud83d\udd34 CRITICAL", "Date": "2026-12-24", "Time": "-", "Symbol": "MARKET", "Plain-English Summary": "Morning F&O setup triggered on NIFTY \u2014 review the streamlined ticket for exact legs & SL.", "Raw Detail": "2026-12-25 19:06:25 FNO_TRIGGER  SETUP 2B: CALL-WALL CREDIT SPREAD (BEAR CALL CREDIT SPREA"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "-", "Symbol": "MARKET", "Plain-English Summary": "2026-12-25 19:06:14 UPDATED_GTT_BUY_ORDERS  STARHEALTH: OUT OF ZONE @ 639.8 (+2.0% above 627.0, skip/keep dip GTT)", "Raw Detail": "2026-12-25 19:06:14 UPDATED_GTT_BUY_ORDERS  STARHEALTH: OUT OF ZONE @ 639.8 (+2.0% above 6"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "-", "Symbol": "MARKET", "Plain-English Summary": "2026-12-25 19:06:13 UPDATED_GTT_BUY_ORDERS  STARHEALTH: OUT OF ZONE @ 639.8 (+2.0% above 627.0, skip/keep dip GTT)", "Raw Detail": "2026-12-25 19:06:13 UPDATED_GTT_BUY_ORDERS  STARHEALTH: OUT OF ZONE @ 639.8 (+2.0% above 6"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "18:32", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.93 | MCX 7502.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.93 | MCX 7502.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "18:17", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.93 | MCX 7502.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.93 | MCX 7502.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "23:10", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 81.2 | MCX 7533.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 81.2 | MCX 7533.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "22:53", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 81.0 | MCX 7554.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 81.0 | MCX 7554.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "22:36", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.78 | MCX 7535.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.78 | MCX 7535.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "22:19", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.94 | MCX 7515.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.94 | MCX 7515.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "22:02", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.96 | MCX 7517.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.96 | MCX 7517.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "21:45", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.76 | MCX 7527.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.76 | MCX 7527.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "21:28", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.79 | MCX 7518.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.79 | MCX 7518.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "21:11", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.8 | MCX 7529.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.8 | MCX 7529.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "20:54", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.69 | MCX 7509.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.69 | MCX 7509.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "20:37", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.64 | MCX 7507.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.64 | MCX 7507.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "20:22", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.59 | MCX 7505.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.59 | MCX 7505.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "20:05", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.84 | MCX 7500.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.84 | MCX 7500.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "19:47", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.84 | MCX 7488.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.84 | MCX 7488.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "19:32", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.84 | MCX 7505.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.84 | MCX 7505.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "19:16", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.84 | MCX 7489.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.84 | MCX 7489.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "19:01", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.84 | MCX 7504.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.84 | MCX 7504.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "18:45", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.84 | MCX 7507.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.84 | MCX 7507.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "18:30", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.84 | MCX 7520.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.84 | MCX 7520.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "18:14", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.84 | MCX 7518.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.84 | MCX 7518.0 \u2014 check 8000 CE SL!"}, {"Priority": "\ud83d\udd35 INFO", "Date": "2026-12-24", "Time": "18:12", "Symbol": "CRUDE", "Plain-English Summary": "SUPPORT BROKEN: CL=F 80.84 | MCX 7508.0 \u2014 check 8000 CE SL!", "Raw Detail": "SUPPORT BROKEN: CL=F 80.84 | MCX 7508.0 \u2014 check 8000 CE SL!"}], "trend_rows": [{"slot": "09:15", "exp": 25353.71, "act": null, "hi": 25371.71, "lo": 25335.71}, {"slot": "09:30", "exp": 25381.52, "act": null, "hi": 25399.52, "lo": 25363.52}, {"slot": "09:45", "exp": 25394.63, "act": null, "hi": 25414.05, "lo": 25375.21}, {"slot": "10:00", "exp": 25405.31, "act": null, "hi": 25429.1, "lo": 25381.52}, {"slot": "10:15", "exp": 25414.74, "act": null, "hi": 25442.21, "lo": 25387.27}, {"slot": "10:30", "exp": 25423.37, "act": null, "hi": 25454.08, "lo": 25392.66}, {"slot": "10:45", "exp": 25431.44, "act": null, "hi": 25465.08, "lo": 25397.8}, {"slot": "11:00", "exp": 25439.07, "act": null, "hi": 25475.41, "lo": 25402.73}, {"slot": "11:15", "exp": 25446.36, "act": null, "hi": 25485.21, "lo": 25407.51}, {"slot": "11:30", "exp": 25453.37, "act": null, "hi": 25494.57, "lo": 25412.17}, {"slot": "11:45", "exp": 25460.15, "act": null, "hi": 25503.58, "lo": 25416.72}, {"slot": "12:00", "exp": 25466.73, "act": null, "hi": 25512.28, "lo": 25421.18}, {"slot": "12:15", "exp": 25473.13, "act": null, "hi": 25520.71, "lo": 25425.55}, {"slot": "12:30", "exp": 25479.39, "act": null, "hi": 25528.91, "lo": 25429.87}, {"slot": "12:45", "exp": 25485.51, "act": null, "hi": 25536.9, "lo": 25434.12}, {"slot": "13:00", "exp": 25491.51, "act": null, "hi": 25544.7, "lo": 25438.32}, {"slot": "13:15", "exp": 25497.41, "act": null, "hi": 25552.35, "lo": 25442.47}, {"slot": "13:30", "exp": 25503.2, "act": null, "hi": 25559.83, "lo": 25446.57}, {"slot": "13:45", "exp": 25508.91, "act": null, "hi": 25567.18, "lo": 25450.64}, {"slot": "14:00", "exp": 25514.53, "act": null, "hi": 25574.4, "lo": 25454.66}, {"slot": "14:15", "exp": 25520.08, "act": null, "hi": 25581.5, "lo": 25458.66}, {"slot": "14:30", "exp": 25525.55, "act": null, "hi": 25588.49, "lo": 25462.61}, {"slot": "14:45", "exp": 25530.97, "act": null, "hi": 25595.39, "lo": 25466.55}, {"slot": "15:00", "exp": 25536.32, "act": null, "hi": 25602.19, "lo": 25470.45}, {"slot": "15:15", "exp": 25541.61, "act": null, "hi": 25608.89, "lo": 25474.33}, {"slot": "15:30", "exp": 25546.85, "act": null, "hi": 25615.52, "lo": 25478.18}], "trend_meta": {"day": "2026-12-28", "regime": "TREND_UP", "conf": 70, "eod_expected": 25546.85, "mae_pts": null, "updated_at": "2026-12-26 11:49:55", "cue": "TREND_UP (70%) \u2014 HOLD & TRAIL RUNNERS (DTE 7-15 1-step ITM CE)", "rolling_hit": "8/10 (80%)", "mode": "PROJECTED"}, "is_weekend": true, "today_iso": "2026-12-26", "six_gates": [{"label": "4-PILLAR CONFLUENCE", "pct": 60, "status": "WAIT (<75%)"}, {"label": "LIVE GO / NO-GO", "pct": 0, "status": "0 GO / 0 NO-GO (17.2h ago)"}, {"label": "OLLAMA F&O GATE", "pct": 50, "status": "WAIT | AI 50%"}, {"label": "VIX STRESS GATE", "pct": 82, "status": "VIX 12.66"}, {"label": "AUTOPILOT HEALTH", "pct": 100, "status": "68/68 PASS | 0 WARN | 0 FAIL"}, {"label": "LAB WIN RATIO", "pct": 39, "status": "13/33 GREEN"}], "confluence": {"is_today": false, "verdict": "WAIT (<75%)", "spot": "25,263.65", "bull_pct": 20, "bull_qualified": false, "bear_pct": 60, "bear_qualified": false, "s1513_qualified": false, "s1513_side": "BEAR", "s1513_opt": "22DEC2026 25300PE", "s1513_inv": "25270.0", "s1513_tgt": "25200.0", "bn_live": ""}, "conf_spark": [20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20], "breadth": {"updated_at": "2026-12-24 15:29:42", "nifty": {"count": 48, "adv": 7, "dec": 41, "breadth_pct": 14.6, "weighted_ret_pct": -1.083, "index_pct": -1.04, "lead_lag_bps": -4.3, "tbq_ratio": 0.434, "above_vwap_wt_pct": 11.8, "group_a_ret_pct": -1.129, "group_b_ret_pct": -1.021, "flow_score": -62.7, "nifty_pct": -1.04, "top10_ret_pct": -1.129, "rest40_ret_pct": -1.021, "banks_ret_pct": -0.422, "it_ret_pct": -2.138, "signal": "BROAD_BEAR_DRIVE"}, "banknifty": {"count": 11, "adv": 2, "dec": 9, "breadth_pct": 18.2, "weighted_ret_pct": -0.308, "index_pct": -0.14, "lead_lag_bps": -16.8, "tbq_ratio": 0.444, "above_vwap_wt_pct": 12.0, "group_a_ret_pct": -0.329, "group_b_ret_pct": -0.213, "flow_score": -58.1, "pvt_ret_pct": -0.329, "psu_ret_pct": -0.213, "signal": "BN_BROAD_BEAR"}, "straddle": {"straddle_now": 243.8, "straddle_am": 0.0, "chg_pct": 0.0, "regime": "NORMAL"}, "usdinr": {"usdinr": 92.93, "pct_1d": 0.2, "stress": true}}, "fno_ai": {"updated_at": "2026-12-24 15:29:44 IST", "final": "WAIT", "quant": 50, "ai_conf": 50, "model": "ollama:qwen2.5:3b", "rationale": "Conf is CHOP and neither bull nor bear is Qualified"}, "mcx_evals": [{"commodity": "CRUDEOIL", "symbol": "CRUDEOILM19JAN27FUT", "verdict": "WAIT", "qscore": 35, "aiconf": 35, "z20": -0.28, "reg_sig": "NEUTRAL (|z|<2.0)", "cot_flag": "NEUTRAL", "cot_pct": -0.6, "us_win": "BEAR_WINDOW", "inr_est": -0.76, "conflict": false, "ticket_conf": 0}, {"commodity": "NATGAS", "symbol": "NATURALGAS21JAN27320CE", "verdict": "WAIT", "qscore": 35, "aiconf": 35, "z20": -1.05, "reg_sig": "NEUTRAL (|z|<2.0)", "cot_flag": "NEUTRAL", "cot_pct": 4.7, "us_win": "DRIFT", "inr_est": -11.8, "conflict": false, "ticket_conf": 0}, {"commodity": "GOLD", "symbol": "GOLDM05JAN27FUT", "verdict": "WAIT", "qscore": 35, "aiconf": 35, "z20": -0.83, "reg_sig": "WAIT (hi20 3881.2)", "cot_flag": "CROWDED_LONG", "cot_pct": 28.5, "us_win": "CHOP", "inr_est": 0.87, "conflict": false, "ticket_conf": 0}, {"commodity": "SILVER", "symbol": "SILVERMIC26FEB27FUT", "verdict": "WAIT", "qscore": 25, "aiconf": 25, "z20": -0.59, "reg_sig": "NEUTRAL (|z|<2.0)", "cot_flag": "NEUTRAL", "cot_pct": -2.7, "us_win": "CHOP", "inr_est": 3.06, "conflict": false, "ticket_conf": 0}, {"commodity": "COPPER", "symbol": "COPPER", "verdict": "WAIT", "qscore": 35, "aiconf": 35, "z20": 0.11, "reg_sig": "NEUTRAL (|z|<2.0)", "cot_flag": "NEUTRAL", "cot_pct": 8.1, "us_win": "CHOP", "inr_est": 1.95, "conflict": false, "ticket_conf": 0}], "mcx_updated": "2026-12-25 21:01:50 IST", "mcx_paper": {"open": 2, "closed": 3, "open_pnl_rs": -1310, "rows": [{"inst": "NATURALGAS23DEC26355PE", "hz": "Swing (2-7d)", "lot": "1250", "pnl_pct": "-19.5", "pnl_rs": "-4000", "status": "TIME_STOP"}, {"inst": "NATURALGAS23DEC26350PE", "hz": "Swing (2-7d)", "lot": "1250", "pnl_pct": "-5.9", "pnl_rs": "-1125", "status": "TIME_STOP"}, {"inst": "GOLDM29DEC26122000PE", "hz": "Swing (2-7d)", "lot": "10", "pnl_pct": "-48.8", "pnl_rs": "-8325", "status": "LOSS_SL"}, {"inst": "CRUDEOIL15JAN277600CE", "hz": "Swing (2-7d)", "lot": "100", "pnl_pct": "0.7", "pnl_rs": "180", "status": "OPEN"}, {"inst": "CRUDEOIL15JAN277550CE", "hz": "Swing (2-7d)", "lot": "100", "pnl_pct": "-5.8", "pnl_rs": "-1490", "status": "OPEN"}]}, "labs": [{"Lab Type": "F&O", "Symbol": "SONACOMS", "Strategy / Side": "IRON_CONDOR_QUIET_HI", "State": "OPEN (25JAN2027 31d)", "Entry / Cred": "Rs24,378", "Now / Risk": "Rs36,872", "Profit (Rs)": "+Rs0", "Loss (Rs)": "-", "R / %": "+0.00R", "Status": "\ud83d\udfe2"}, {"Lab Type": "Equity", "Symbol": "CPPLUS", "Strategy / Side": "Pre-Ign (46 sh)", "State": "OPEN", "Entry / Cred": "4307.20", "Now / Risk": "4434.70 (SL 4085.60)", "Profit (Rs)": "+Rs5,865", "Loss (Rs)": "-", "R / %": "+0.58R (+2.96%)", "Status": "\ud83d\udfe2"}, {"Lab Type": "Equity", "Symbol": "RUBICON", "Strategy / Side": "Pre-Ign (106 sh)", "State": "OPEN", "Entry / Cred": "1869.30", "Now / Risk": "2124.00 (SL 1655.00)", "Profit (Rs)": "+Rs26,998", "Loss (Rs)": "-", "R / %": "+1.19R (+13.63%)", "Status": "\ud83d\udfe2"}, {"Lab Type": "Equity", "Symbol": "ZYDUSLIFE", "Strategy / Side": "Pre-Ign (159 sh)", "State": "OPEN", "Entry / Cred": "1254.90", "Now / Risk": "1324.80 (SL 1198.00)", "Profit (Rs)": "+Rs11,114", "Loss (Rs)": "-", "R / %": "+1.23R (+5.57%)", "Status": "\ud83d\udfe2"}, {"Lab Type": "Equity", "Symbol": "TITAN", "Strategy / Side": "Pre-Ign (41 sh)", "State": "OPEN", "Entry / Cred": "4800.00", "Now / Risk": "4799.30 (SL 4628.00)", "Profit (Rs)": "-", "Loss (Rs)": "-Rs29", "R / %": "-0.00R (-0.01%)", "Status": "\ud83d\udd34"}, {"Lab Type": "Equity", "Symbol": "GMMPFAUDLR", "Strategy / Side": "Pre-Ign (122 sh)", "State": "OPEN", "Entry / Cred": "1633.40", "Now / Risk": "1633.40 (SL 1542.60)", "Profit (Rs)": "+Rs0", "Loss (Rs)": "-", "R / %": "+0.00R (+0.00%)", "Status": "\ud83d\udfe2"}, {"Lab Type": "Portfolio 30L", "Symbol": "PRIVISCL", "Strategy / Side": "Pre-Ignition Seed", "State": "OPEN (18d)", "Entry / Cred": "3682.40", "Now / Risk": "4116.50 (SL 3700.81)", "Profit (Rs)": "+Rs11,721", "Loss (Rs)": "-", "R / %": "+11.8%", "Status": "\ud83d\udfe2"}, {"Lab Type": "Portfolio 30L", "Symbol": "RUBICON", "Strategy / Side": "Pre-Ignition Seed", "State": "OPEN (18d)", "Entry / Cred": "1948.70", "Now / Risk": "2098.70 (SL 1958.44)", "Profit (Rs)": "+Rs7,950", "Loss (Rs)": "-", "R / %": "+7.7%", "Status": "\ud83d\udfe2"}, {"Lab Type": "Portfolio 30L", "Symbol": "PNB", "Strategy / Side": "Momentum Leader", "State": "OPEN (18d)", "Entry / Cred": "150.14", "Now / Risk": "142.49 (SL 139.62)", "Profit (Rs)": "-", "Loss (Rs)": "-Rs12,737", "R / %": "-5.1%", "Status": "\ud83d\udd34"}, {"Lab Type": "Portfolio 30L", "Symbol": "PRUDENT", "Strategy / Side": "Radar Accumulation", "State": "OPEN (9d)", "Entry / Cred": "2900.00", "Now / Risk": "2882.80 (SL 2760.00)", "Profit (Rs)": "-", "Loss (Rs)": "-Rs1,479", "R / %": "-0.6%", "Status": "\ud83d\udd34"}], "learn": {"summary": "ATTENTION 3, FAILING 1, ON TRACK 1, PASSING 1, TOO EARLY 7", "updated": "Fri 25 Dec 2026 20:34", "twr_line": "TWR [ATTENTION]: 28 sessions since 2026-11-12: raw +67.23% | Nifty +0.01% | CASHFLOW_UNADJUSTED jump(s): 2026-11-30 (+16.5%), 2026-12-01 (+37.3%), 2026-12-03 (-11.1%) -> log in Data/cashflows.csv", "gap_line": "GAP [TOO EARLY]: 20 scored: error 0.46% vs naive 0.33% (-37%), direction right 4/8 on big forecasts", "highlights": ["Nothing on this board changes a rule by itself. A rule is changed only after a PASSING/READY result, a check against the 10-year base rate, and the user's OK.", "REAL portfolio vs Nifty (TWR, exposure-adj)    2026-11-12  after >=60 sessions the portfolio matches or beats Nifty ATTENTION 28 sessions since 2026-11-12: raw +67.23% | Nifty +0.01% | CASHFLOW_UNADJUSTED jump(s): 2026-11-30 (+16.5%), 2026-12-01 (+37.3%), 2026-12-03 (-11.1%) -> log in Data/cashflows.csv", "Adopted rules re-tested on fresh data (weekly) 2026-11-21  no DRIFT/WATCH line; any flag = re-examine the rule befo ATTENTION last run 2026-12-24; 7 flagged: entry CH-PB; entry TR-PB; sector-ON CH-PB; ext>10% minus", "Virtual lab: every logged signal x entry x exi 2026-11-19  some variant beats Nifty (alpha > 0) with >=30 closed si ON TRACK  1297 signals; best alpha +1.63% (dma10+wide4); 24/24 variants above Nifty", "My daily up/down calls (prediction journal)    2026-11-17  hit >= 55% over >= 100 calls (50% = coin flip)           FAILING   n=261 hit 50.6% (z +0.2) beat-Nifty 54.4%", "Feature miner (discovery < 2024, validation >= 2026-12-24  a feature survives only if it passes discovery AND keeps PASSING   29 features tested; survivors: sec_r63, rk_mom, mom12_1"]}, "matrix": {"updated": "2026-12-25 20:05 IST", "fno_total": 1512, "fno_prom": 0, "fno_rej": 0, "comm_total": 1152, "comm_prom": 0, "comm_rej": 23}, "scorecard": [{"cat": "BUY (Verified)", "all": "109", "win": "11", "loss": "35", "win_pct": "23.9%", "exp_pct": "+13.4%", "act_pct": "-1.5%"}, {"cat": "RESEARCH LEAD", "all": "174", "win": "19", "loss": "74", "win_pct": "20.4%", "exp_pct": "+15.2%", "act_pct": "-2.4%"}, {"cat": "SELL (Harvest)", "all": "102", "win": "26", "loss": "36", "win_pct": "41.9%", "exp_pct": "+7.6%", "act_pct": "-0.7%"}, {"cat": "REVIEW STOP", "all": "6", "win": "4", "loss": "2", "win_pct": "66.7%", "exp_pct": "-2.8%", "act_pct": "+0.3%"}], "stock_fno": {"max_open": 4, "open": 1, "closed": 25, "fut_challenger": "PAUSED"}, "strategy": {"ok": true, "msg": "WEEKEND (Mon 08:40)"}, "sync_ok": true, "ollama": {"ok": 26, "total": 30, "last_ts": "2026-12-26 13:56:05", "last_model": "qwen2.5:3b"}, "nodes": [{"name": "NSE F&O CHAIN", "role": "VIX 12.66 | 18.1h ago (EOD)", "ok": true}, {"name": "LIVE GO/NO-GO", "role": "0 GO / 0 NO-GO | 17.2h ago (EOD)", "ok": true}, {"name": "MCX / US PULSE", "role": "DXY 106.05 | 17.2h ago (EOD)", "ok": true}, {"name": "LOCAL OLLAMA", "role": "26/30 OK (15m ago)", "ok": true}, {"name": "SQLITE WAL", "role": "2004.0 KB", "ok": true}, {"name": "DAILY STRATEGY", "role": "WEEKEND (Mon 08:40)", "ok": true}]};
+
+function esc(v){
+  return String(v == null ? '' : v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
 
 function updateClock(){
   const now = new Date();
+  const ist = new Date(now.getTime() + (330 + now.getTimezoneOffset())*60000);
   document.getElementById('live-clock').textContent =
-    now.toISOString().slice(11,19) + ' UTC  |  ' + D.generated_ist;
+    ist.toTimeString().slice(0,8) + ' IST | Sync: ' + D.generated_ist;
 }
 setInterval(updateClock, 1000); updateClock();
 
@@ -204,45 +192,63 @@ function copyTicket(){
   navigator.clipboard.writeText(D.ticket_raw || '');
 }
 
-(function renderStatic(){
+(function render(){
   const c = D.counts, k = D.kpis;
   document.getElementById('top-counters').innerHTML = `
-    <span class="cbox c-green">EXECUTE ${c.execute}</span>
+    <span class="cbox ${c.go>0?'c-green':'c-amb'}">GO ${c.go}</span>
+    <span class="cbox c-red">NO-GO ${c.nogo}</span>
+    <span class="cbox ${c.execute>0?'c-green':'c-amb'}">EXEC ${c.execute}</span>
     <span class="cbox c-red">HOLD ${c.hold}</span>
-    <span class="cbox c-red">ALERTS ${c.alerts}</span>
-    <span class="cbox c-cyan">JOBS ${c.jobs_ok}/${c.jobs_total}</span>
-    <span class="cbox c-amb">VIX ${k.vix || '-'}</span>
-    <span class="cbox c-cyan">CASH ${k.cash || '-'}</span>
+    <span class="cbox ${c.jobs_fail>0?'c-red':(c.jobs_warn>0?'c-amb':'c-cyan')}">JOBS ${c.jobs_ok}/${c.jobs_total}</span>
+    <span class="cbox c-amb">VIX ${esc(k.vix||'-')}${D.is_weekend?' (EOD)':''}</span>
+    <span class="cbox c-cyan">CASH ${esc(k.cash||'-')}</span>
   `;
 
-  document.getElementById('diff-meta').textContent = `${D.verdicts.length} CANDIDATES`;
-  document.getElementById('live-diff').innerHTML = D.verdicts.slice(0,6).map(v => {
+  document.getElementById('diff-meta').textContent = `${D.verdicts.length} SHARED ROWS`;
+  document.getElementById('live-diff').innerHTML = D.verdicts.slice(0,7).map(v => {
     const col = v.verdict === 'EXECUTE' ? 'var(--green)' : (v.score >= 70 ? 'var(--amber)' : 'var(--red)');
     return `<div class="diff-row">
-      <div class="diff-head"><span>${v.name}</span><span style="color:${col};font-weight:800;">${v.score}%</span></div>
+      <div class="diff-head"><span>[${esc(v.section)}] ${esc(v.name.slice(0,30))}</span><span style="color:${col};font-weight:800;">${v.score}%</span></div>
       <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100,v.score)}%;background:${col};"></div></div>
     </div>`;
-  }).join('') || '<div style="color:var(--muted);font-size:0.75rem;">No active signals.</div>';
+  }).join('') || '<div style="color:var(--muted);font-size:0.72rem;">No active setups.</div>';
 
+  const okNodes = D.nodes.filter(n => n.ok).length;
+  document.getElementById('node-meta').textContent = `${okNodes}/${D.nodes.length} HEALTHY`;
   document.getElementById('node-grid').innerHTML = D.nodes.map(n => `
-    <div class="node-card">
-      <div style="font-weight:800;color:#e9d5ff;"><span class="dot"></span>${n.name}</div>
-      <div style="color:var(--muted);margin-top:2px;">${n.role}</div>
+    <div class="node-card ${n.ok?'':'bad'}">
+      <div style="font-weight:800;color:${n.ok?'#e9d5ff':'#fcd34d'};"><span class="dot ${n.ok?'ok':'bad'}"></span>${esc(n.name)}</div>
+      <div style="color:var(--muted);margin-top:2px;">${esc(n.role)}</div>
     </div>
   `).join('');
 
   document.getElementById('trace-meta').textContent = `${D.alerts.length} EVENTS`;
   document.getElementById('trace-log').innerHTML = D.alerts.map(a => {
-    const cls = a.Priority.includes('CRITICAL') ? 't-crit' : (a.Priority.includes('HIGH') ? 't-high' : 't-info');
-    return `<div class="trace-line ${cls}">[${a.Time}] <b>${a.Symbol}</b> — ${a['Plain-English Summary']}</div>`;
+    const cls = String(a.Priority||'').includes('CRITICAL') ? 't-crit' : (String(a.Priority||'').includes('HIGH') ? 't-high' : 't-info');
+    return `<div class="trace-line ${cls}">[${esc(a.Date||'-')} ${esc(a.Time)}] <b>${esc(a.Symbol)}</b> — ${esc(a['Plain-English Summary'])}</div>`;
   }).join('') || '<div class="trace-line t-info">No alerts logged yet.</div>';
 
   document.getElementById('six-gates').innerHTML = D.six_gates.map(g => {
     const col = g.pct >= 75 ? 'var(--green)' : (g.pct >= 50 ? 'var(--amber)' : 'var(--red)');
     return `<div class="gate-box">
-      <div class="gate-top"><span>${g.label}</span><span class="gate-val" style="color:${col}">${g.pct}%</span></div>
-      <div class="bar-bg" style="margin:4px 0;"><div class="bar-fill" style="width:${g.pct}%;background:${col};"></div></div>
-      <div style="font-size:0.64rem;color:var(--muted);">${g.status}</div>
+      <div class="gate-top"><span>${esc(g.label)}</span><span style="color:${col};font-weight:800;">${g.pct}%</span></div>
+      <div class="bar-bg" style="margin:3px 0;"><div class="bar-fill" style="width:${Math.min(100,Math.max(0,g.pct))}%;background:${col};"></div></div>
+      <div style="font-size:0.61rem;color:var(--muted);">${esc(g.status)}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('event-banner').textContent =
+    `Next Macro Event: ${D.live_go_nogo.next_event}  |  [${D.live_go_nogo.stale_tag}] ${D.live_go_nogo.updated_at}`;
+
+  document.getElementById('gn-list').innerHTML = (D.live_go_nogo.results || []).slice(0,4).map(r => {
+    const isGo = String(r.verdict||'').toUpperCase() === 'GO';
+    return `<div class="verdict-card">
+      <div class="v-top">
+        <span>[WATCH ${esc(r.segment)}] ${esc(String(r.symbol||'').slice(0,28))}</span>
+        <span class="tag ${isGo?'tag-exec':'tag-hold'}">${esc(r.verdict)}</span>
+      </div>
+      <div class="v-levels">LTP ${esc(r.ltp)} | SL ${esc(r.sl)} | Tgt ${esc(r.target)} | US ${esc(r.us)}</div>
+      <div class="v-reason">${esc(r.reason)}</div>
     </div>`;
   }).join('');
 
@@ -251,141 +257,203 @@ function copyTicket(){
     const col = isEx ? 'var(--green)' : (v.score >= 70 ? 'var(--amber)' : 'var(--red)');
     return `<div class="verdict-card">
       <div class="v-top">
-        <span>[${v.section}] ${v.name}</span>
-        <span class="tag ${isEx ? 'tag-exec' : 'tag-hold'}">${v.verdict}</span>
+        <span>[${esc(v.section)}] ${esc(v.name.slice(0,30))}</span>
+        <span class="tag ${isEx?'tag-exec':'tag-hold'}">${esc(v.verdict)}</span>
       </div>
-      <div class="bar-bg" style="margin:5px 0;"><div class="bar-fill" style="width:${Math.min(100,v.score)}%;background:${col};"></div></div>
-      <div class="v-reason">${v.reason}</div>
+      <div class="v-levels">In ${esc(v.entry)} | SL ${esc(v.stop)} | Tgt ${esc(v.target)} | ${v.score}%</div>
+      <div class="bar-bg" style="margin:3px 0;"><div class="bar-fill" style="width:${Math.min(100,v.score)}%;background:${col};"></div></div>
+      <div class="v-reason">${esc(v.reason)}</div>
     </div>`;
   }).join('');
 
-  document.getElementById('lab-meta').textContent = `${c.labs_green}/${c.labs_total} GREEN`;
-  document.getElementById('lab-bars').innerHTML = (D.labs || []).slice(0,5).map(l => {
-    const isG = l.Status === '🟢';
-    const val = isG ? l['Profit (Rs)'] : l['Loss (Rs)'];
-    const col = isG ? 'var(--green)' : (l.Status === '🟡' ? 'var(--amber)' : 'var(--red)');
-    return `<div class="diff-row">
-      <div class="diff-head"><span>${l.Symbol} (${l['Lab Type']})</span><span style="color:${col};font-weight:700;">${val}</span></div>
-      <div class="bar-bg"><div class="bar-fill" style="width:${isG ? 82 : 45}%;background:${col};"></div></div>
-    </div>`;
-  }).join('') || '<div style="color:var(--muted);font-size:0.75rem;">No lab rows.</div>';
+  const nf = (D.breadth && D.breadth.nifty) || {};
+  const bn = (D.breadth && D.breadth.banknifty) || {};
+  const sd = (D.breadth && D.breadth.straddle) || {};
+  const fx = (D.breadth && D.breadth.usdinr) || {};
+  const bTag = (String(D.breadth.updated_at||'').slice(0,10) !== D.today_iso) ? ' [PRIOR EOD]' : '';
+  document.getElementById('breadth-meta').textContent = `${D.breadth.updated_at || '-'}${bTag} | ${nf.signal || '-'}`;
+  document.getElementById('breadth-strip').innerHTML = [
+    ['NF A/D', `${nf.adv??'-'}/${nf.dec??'-'} (${nf.breadth_pct??'-'}%)`],
+    ['LEAD/LAG', `${nf.lead_lag_bps??'-'} bps`],
+    ['ABV VWAP', `${nf.above_vwap_wt_pct??'-'}%`],
+    ['BN SIG', `${bn.signal||'-'}`],
+    ['STRADDLE', `${sd.straddle_now??'-'} (${sd.regime||'-'})`],
+    ['USD/INR', `${fx.usdinr??'-'} ${fx.stress?'⚠':'OK'}`],
+  ].map(([l,v])=>`<div class="kcell"><div class="kl">${esc(l)}</div><div class="kv">${esc(v)}</div></div>`).join('');
 
-  const jobsPct = Math.round(c.jobs_ok / Math.max(c.jobs_total, 1) * 100);
-  document.getElementById('big-pct').textContent = jobsPct + '%';
-  document.getElementById('big-sub').textContent = `Autopilot ${c.jobs_ok}/${c.jobs_total} | MAE ${D.trend_meta.mae_pts || '-'} pts | Hit ${D.trend_meta.rolling_hit || '-'}`;
-  document.getElementById('sim-meta').textContent = `${D.verdicts.length} SETUPS • ${c.labs_total} LABS IN FLIGHT`;
-  document.getElementById('radar-meta').textContent = D.confluence.verdict || 'CHOP';
+  const mTag = (String(D.mcx_updated||'').slice(0,10) !== D.today_iso) ? ' [PRIOR EOD]' : '';
+  document.getElementById('mcx-meta').textContent = `Eval: ${D.mcx_updated}${mTag}`;
+  document.getElementById('mcx-table').innerHTML = `
+    <table class="mini-tbl">
+      <tr><th>Comm</th><th>Verd</th><th>Q/AI</th><th>z20</th><th>COT</th><th>US Win</th></tr>
+      ${(D.mcx_evals||[]).map(e => `<tr>
+        <td><b>${esc(e.commodity)}</b>${e.conflict?' <span class="tag tag-hold">CONFLICT</span>':''}</td>
+        <td><span class="tag ${e.verdict==='GO'?'tag-exec':(e.verdict==='AVOID'?'tag-hold':'tag-warn')}">${esc(e.verdict)}</span></td>
+        <td>${esc(e.qscore)}/${esc(e.aiconf)}%</td>
+        <td>${esc(e.z20)}</td>
+        <td>${esc(e.cot_flag)} (${esc(e.cot_pct)}%)</td>
+        <td>${esc(e.us_win)}</td>
+      </tr>`).join('')}
+    </table>`;
+  const mp = D.mcx_paper || {open:0,closed:0,open_pnl_rs:0,rows:[]};
+  document.getElementById('mcx-paper-box').innerHTML = `
+    <div style="font-size:0.65rem;color:var(--cyan);font-weight:700;margin-bottom:3px;">
+      MCX PAPER BOARD: ${mp.open} Open / ${mp.closed} Closed | Open MTM Rs ${mp.open_pnl_rs} (GOLDM 10x)
+    </div>
+    <table class="mini-tbl">
+      ${(mp.rows||[]).map(r => `<tr>
+        <td>${esc(r.inst)}</td><td>${esc(r.lot)}</td>
+        <td style="color:${Number(r.pnl_rs)>=0?'#6ee7b7':'#fda4af'};font-weight:700;">${esc(r.pnl_pct)}% (Rs ${esc(r.pnl_rs)})</td>
+      </tr>`).join('') || '<tr><td style="color:var(--muted);">No MCX paper rows.</td></tr>'}
+    </table>`;
+
+  const lr = D.learn || {}, mx = D.matrix || {}, sf = D.stock_fno || {};
+  document.getElementById('learn-meta').textContent = lr.updated || '-';
+  document.getElementById('learn-box').innerHTML = `
+    <div class="kpi-strip">
+      <div class="kcell"><div class="kl">BOARD</div><div class="kv">${esc(lr.summary||'-')}</div></div>
+      <div class="kcell"><div class="kl">STOCK F&amp;O CAP</div><div class="kv">${sf.open}/${sf.max_open} (blocks new) | FUT ${esc(sf.fut_challenger)}</div></div>
+      <div class="kcell"><div class="kl">OLLAMA F&amp;O</div><div class="kv">${esc(D.fno_ai.final)} (Q${esc(D.fno_ai.quant)}/AI${esc(D.fno_ai.ai_conf)}%)</div></div>
+    </div>
+    <div style="font-size:0.63rem;color:#fcd34d;line-height:1.35;">${esc(lr.twr_line||'')}</div>
+    <div style="font-size:0.62rem;color:var(--muted);line-height:1.35;margin-top:2px;">${esc(lr.gap_line||'')}</div>`;
+  document.getElementById('matrix-box').innerHTML = `
+    <div style="font-size:0.64rem;color:var(--cyan);font-weight:700;">
+      WALK-FWD MATRIX (${esc(mx.updated)}): F&amp;O ${mx.fno_total} (${mx.fno_prom} prom / ${mx.fno_rej} rej) | Comm ${mx.comm_total} (${mx.comm_prom} prom / ${mx.comm_rej} rej)
+    </div>`;
+  document.getElementById('scorecard-box').innerHTML = `
+    <table class="mini-tbl">
+      <tr><th>Action Cat</th><th>W/L</th><th>WR</th><th>EXP%</th><th>ACT%</th></tr>
+      ${(D.scorecard||[]).map(s => `<tr>
+        <td>${esc(s.cat)}</td><td>${esc(s.win)}/${esc(s.loss)}</td>
+        <td>${esc(s.win_pct)}</td><td>${esc(s.exp_pct)}</td><td>${esc(s.act_pct)}</td>
+      </tr>`).join('')}
+    </table>`;
+
+  document.getElementById('sim-meta').textContent =
+    `${D.trend_meta.day||'-'} [${D.trend_meta.mode||'-'}] | ${D.trend_meta.regime||'-'} ${D.trend_meta.conf||''}% | EOD ${D.trend_meta.eod_expected??'-'} | Hist Hit ${D.trend_meta.rolling_hit||'-'}`;
+  document.getElementById('core-meta').textContent =
+    `${c.execute} EXEC | ${c.go} GO | ${c.labs_green}/${c.labs_total} LAB GREEN`;
 })();
 
-// 1. Central Glowing Neural Network Particle Explosion
+// 1. Neural Confidence Core (speed/color reflects real signal density)
 (function initScanner(){
   const cv = document.getElementById('scanner-canvas');
   const ctx = cv.getContext('2d');
-  const W = cv.width = cv.parentElement.clientWidth || 520;
-  const H = cv.height = 275;
+  const W = cv.width = cv.parentElement.clientWidth || 440;
+  const H = cv.height = 250;
   const cx = W/2, cy = H/2;
-  const nodes = Array.from({length:72}, (_, i) => {
-    const ang = (i / 72) * Math.PI * 2 + Math.random()*0.3;
-    const rad = 32 + Math.random() * (Math.min(W,H)*0.42);
-    return {ang, rad, spd:(Math.random()*0.004 + 0.0015)*(i%2?1:-1), r:1.5+Math.random()*2.5,
-            col: i%5===0 ? '#a855f7' : (i%3===0 ? '#3b82f6' : '#00f0ff')};
+  const active = (D.counts.go + D.counts.execute) > 0;
+  const nodes = Array.from({length:56}, (_, i) => {
+    const ang = (i / 56) * Math.PI * 2;
+    const rad = 28 + ((i * 19) % 100) / 100 * (Math.min(W,H)*0.40);
+    return {ang, rad, spd:(active?0.0045:0.002)*(i%2?1:-1), r:1.5+(i%3)*0.8,
+            col: active ? (i%3===0?'#10b981':'#00f0ff') : (i%4===0?'#a855f7':'#3b82f6')};
   });
   let t = 0;
   function frame(){
     t += 0.025;
     ctx.clearRect(0,0,W,H);
-    const g = ctx.createRadialGradient(cx,cy,4,cx,cy,115);
-    g.addColorStop(0,'rgba(0,240,255,0.55)');
-    g.addColorStop(0.45,'rgba(59,130,246,0.18)');
+    const g = ctx.createRadialGradient(cx,cy,4,cx,cy,105);
+    g.addColorStop(0, active ? 'rgba(16,185,129,0.5)' : 'rgba(0,240,255,0.42)');
     g.addColorStop(1,'rgba(0,0,0,0)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx,cy,115,0,Math.PI*2); ctx.fill();
-
-    const pts = nodes.map(n => {
-      n.ang += n.spd;
-      const pulse = Math.sin(t + n.rad*0.05) * 6;
-      return {x: cx + Math.cos(n.ang)*(n.rad+pulse), y: cy + Math.sin(n.ang)*(n.rad*0.76+pulse), n};
-    });
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx,cy,105,0,Math.PI*2); ctx.fill();
+    const pts = nodes.map(n => { n.ang += n.spd; const p = Math.sin(t + n.rad*0.05)*4;
+      return {x:cx+Math.cos(n.ang)*(n.rad+p), y:cy+Math.sin(n.ang)*(n.rad*0.74+p), n}; });
     for(let i=0;i<pts.length;i++){
-      const p = pts[i];
-      if(i%2===0){
-        ctx.strokeStyle = 'rgba(0,240,255,0.14)'; ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(p.x,p.y); ctx.stroke();
-      }
       for(let j=i+1;j<pts.length;j++){
-        const dx = p.x - pts[j].x, dy = p.y - pts[j].y;
-        if(dx*dx+dy*dy < 2600){
-          ctx.strokeStyle = 'rgba(59,130,246,0.22)'; ctx.lineWidth = 0.7;
-          ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke();
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        if(dx*dx+dy*dy < 2200){
+          ctx.strokeStyle='rgba(59,130,246,0.20)'; ctx.lineWidth=0.6;
+          ctx.beginPath(); ctx.moveTo(pts[i].x,pts[i].y); ctx.lineTo(pts[j].x,pts[j].y); ctx.stroke();
         }
       }
-      ctx.fillStyle = p.n.col; ctx.shadowColor = p.n.col; ctx.shadowBlur = 8;
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.n.r,0,Math.PI*2); ctx.fill();
-      ctx.shadowBlur = 0;
+      ctx.fillStyle=pts[i].n.col; ctx.beginPath(); ctx.arc(pts[i].x,pts[i].y,pts[i].n.r,0,Math.PI*2); ctx.fill();
     }
-    ctx.fillStyle = '#e0f2fe'; ctx.shadowColor = '#00f0ff'; ctx.shadowBlur = 18;
-    ctx.beginPath(); ctx.arc(cx,cy,7 + Math.sin(t*2)*1.5,0,Math.PI*2); ctx.fill();
-    ctx.shadowBlur = 0;
+    ctx.fillStyle='#e0f2fe'; ctx.font='bold 11px Consolas';
+    ctx.textAlign='center';
+    ctx.fillText(active ? `ACTIVE (${D.counts.go} GO)` : 'STANDBY (HOLD)', cx, cy+4);
     requestAnimationFrame(frame);
   }
   frame();
 })();
 
-// 2. Nifty Trend Simulator Line Chart (Dynamic non-zero domain)
+// 2. Nifty Trend Simulator (Dynamic non-zero domain + Band + X-axis + Legend)
 (function drawTrend(){
   const cv = document.getElementById('trend-canvas');
   const ctx = cv.getContext('2d');
-  const W = cv.width = cv.parentElement.clientWidth || 480;
-  const H = cv.height = 165;
+  const W = cv.width = cv.parentElement.clientWidth || 460;
+  const H = cv.height = 158;
   const rows = D.trend_rows || [];
   if(rows.length < 2) return;
-  const vals = rows.flatMap(r => [r.exp, r.act]).filter(v => v != null);
-  const minV = Math.min(...vals) - 15, maxV = Math.max(...vals) + 15;
-  const xy = (i, v) => [24 + (i/(rows.length-1))*(W-48), H - 20 - ((v-minV)/(maxV-minV||1))*(H-40)];
-  ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1;
-  for(let k=0;k<4;k++){ const y=20+k*(H-40)/3; ctx.beginPath(); ctx.moveTo(24,y); ctx.lineTo(W-24,y); ctx.stroke(); }
-  ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2; ctx.setLineDash([5,4]); ctx.beginPath();
+  const vals = rows.flatMap(r => [r.exp, r.act, r.hi, r.lo]).filter(v => v != null);
+  const minV = Math.min(...vals) - 10, maxV = Math.max(...vals) + 10;
+  const padL = 40, padR = 16, padT = 18, padB = 24;
+  const xy = (i, v) => [padL + (i/(rows.length-1))*(W-padL-padR), H - padB - ((v-minV)/(maxV-minV||1))*(H-padT-padB)];
+  ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.lineWidth=1; ctx.fillStyle='#94a3b8'; ctx.font='9px Consolas';
+  for(let k=0;k<4;k++){
+    const v = minV + (k/3)*(maxV-minV), y = H - padB - (k/3)*(H-padT-padB);
+    ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke();
+    ctx.fillText(v.toFixed(0), 2, y+3);
+  }
+  // X-axis slot labels
+  [0, Math.floor((rows.length-1)*0.33), Math.floor((rows.length-1)*0.67), rows.length-1].forEach(idx => {
+    const [x] = xy(idx, minV);
+    ctx.fillText(rows[idx].slot, Math.max(padL-4, Math.min(W-34, x-12)), H-6);
+  });
+  // Uncertainty band
+  if(rows.every(r => r.hi != null && r.lo != null)){
+    ctx.fillStyle='rgba(245,158,11,0.12)'; ctx.beginPath();
+    rows.forEach((r,i)=>{ const [x,y]=xy(i,r.hi); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
+    for(let i=rows.length-1;i>=0;i--){ const [x,y]=xy(i,rows[i].lo); ctx.lineTo(x,y); }
+    ctx.closePath(); ctx.fill();
+  }
+  // Expected line
+  ctx.strokeStyle='#f59e0b'; ctx.lineWidth=2; ctx.setLineDash([5,4]); ctx.beginPath();
   rows.forEach((r,i)=>{ const [x,y]=xy(i,r.exp); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.stroke();
-  ctx.setLineDash([]); ctx.strokeStyle = '#00f0ff'; ctx.lineWidth = 2.5; ctx.beginPath();
+  // Actual line (if any)
+  ctx.setLineDash([]);
   let started=false;
+  ctx.strokeStyle='#00f0ff'; ctx.lineWidth=2.5; ctx.beginPath();
   rows.forEach((r,i)=>{ if(r.act!=null){ const [x,y]=xy(i,r.act); started?ctx.lineTo(x,y):(ctx.moveTo(x,y),started=true); }});
-  ctx.stroke();
+  if(started) ctx.stroke();
+  // Legend
+  ctx.font='9px Segoe UI';
+  ctx.fillStyle='#f59e0b'; ctx.fillText('--- Expected', padL+4, 11);
+  ctx.fillStyle='rgba(245,158,11,0.75)'; ctx.fillText('■ ±Band', padL+82, 11);
+  ctx.fillStyle='#00f0ff'; ctx.fillText(started ? '— Actual' : '(No actuals yet — pre-open projection)', padL+136, 11);
 })();
 
-// 3. 4-Pillar Confluence Radar
+// 3. Real 5-Axis Confluence & Health Radar
 (function drawRadar(){
   const cv = document.getElementById('radar-canvas');
   const ctx = cv.getContext('2d');
-  const W = cv.width = cv.parentElement.clientWidth || 320;
-  const H = cv.height = 190;
-  const cx=W/2, cy=H/2+4, R=68;
-  const labels = ['BULL', 'BEAR', 'VIX', 'SYNC', 'AUTOPILOT'];
-  const vals = [D.confluence.bull_pct||45, D.confluence.bear_pct||10, D.six_gates[1]?.pct||65, D.six_gates[3]?.pct||100, D.six_gates[4]?.pct||85];
+  const W = cv.width = cv.parentElement.clientWidth || 300;
+  const H = cv.height = 160;
+  const cx=W/2, cy=H/2+4, R=56;
+  const labels = ['BULL', 'BEAR', 'VIX', 'JOBS', 'LABS'];
+  const vals = [
+    D.confluence.bull_pct||0,
+    D.confluence.bear_pct||0,
+    D.six_gates[3]?.pct||0,
+    D.six_gates[4]?.pct||0,
+    D.six_gates[5]?.pct||0,
+  ];
   for(let ring=0.33; ring<=1.01; ring+=0.33){
     ctx.strokeStyle='rgba(0,240,255,0.16)'; ctx.beginPath();
     labels.forEach((_,i)=>{ const a=-Math.PI/2 + i*2*Math.PI/labels.length; const x=cx+Math.cos(a)*R*ring, y=cy+Math.sin(a)*R*ring; i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
     ctx.closePath(); ctx.stroke();
   }
-  ctx.fillStyle='rgba(0,240,255,0.18)'; ctx.strokeStyle='#00f0ff'; ctx.lineWidth=2; ctx.beginPath();
+  ctx.strokeStyle='#00f0ff'; ctx.lineWidth=2; ctx.beginPath();
   labels.forEach((lb,i)=>{
     const a=-Math.PI/2 + i*2*Math.PI/labels.length;
-    const r = R*(vals[i]/100);
+    const r = R*(Math.max(0,Math.min(100,vals[i]))/100);
     const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
     i?ctx.lineTo(x,y):ctx.moveTo(x,y);
-    ctx.fillStyle='#94a3b8'; ctx.font='10px Segoe UI'; ctx.fillText(lb, cx+Math.cos(a)*(R+14)-14, cy+Math.sin(a)*(R+14)+3);
+    ctx.fillStyle='#94a3b8'; ctx.font='9px Segoe UI';
+    ctx.fillText(lb, cx+Math.cos(a)*(R+16)-12, cy+Math.sin(a)*(R+14)+3);
   });
-  ctx.closePath(); ctx.fillStyle='rgba(0,240,255,0.18)'; ctx.fill(); ctx.stroke();
-})();
-
-// 4. Coverage & Win Impact Sparkline
-(function drawImpact(){
-  const cv = document.getElementById('impact-canvas');
-  const ctx = cv.getContext('2d');
-  const W = cv.width = cv.parentElement.clientWidth || 320;
-  const H = cv.height = 120;
-  const pts = [52, 58, 55, 63, 68, 72, Math.round(D.counts.jobs_ok / Math.max(D.counts.jobs_total,1) * 100)];
-  ctx.strokeStyle='#10b981'; ctx.lineWidth=2.5; ctx.beginPath();
-  pts.forEach((v,i)=>{ const x=14+(i/(pts.length-1))*(W-28), y=H-14-((v-30)/75)*(H-28); i?ctx.lineTo(x,y):ctx.moveTo(x,y); });
-  ctx.stroke();
+  ctx.closePath(); ctx.fillStyle='rgba(0,240,255,0.16)'; ctx.fill(); ctx.stroke();
 })();
 </script>
 </body>
